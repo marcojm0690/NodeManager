@@ -25,6 +25,7 @@
 #include "sqlite3util.h"
 #include "sqlite3.h"
 #include "JSONDB.h"
+#include <OpenBTSPaths.h>
 
 #include <string.h>
 #include <unistd.h>
@@ -192,21 +193,21 @@ JsonBox::Object JSONDB::query(JsonBox::Object request, unsigned retries)
 		response["data"] = JsonBox::Value("missing table");
 		return response;
 	} else if (table.compare("sip_buddies") == 0 || table.compare("dialdata_table") == 0 || table.compare("rates") == 0 || table.compare("subscribers") == 0) {
-		dbPath = "/var/lib/asterisk/sqlite3dir/sqlite3.db";
+		dbPath = OPENBTS_SUBSCRIBER_DB;
 	// TODO : should query OpenBTS directly because this table may dissappear
 	} else if (table.compare("neighbor_table") == 0) {
-		dbPath = "/var/run/NeighborTable.db";
+		dbPath = OPENBTS_RUN_DIR "/NeighborTable.db";
 	// TODO : should query OpenBTS directly because this table may dissappear
 	} else if (table.compare("phystatus") == 0) {
-		dbPath = "/var/run/ChannelTable.db";
+		dbPath = OPENBTS_RUN_DIR "/ChannelTable.db";
 	// TODO : should query OpenBTS directly because this table may dissappear
 	} else if (table.compare("tmsi_table") == 0) {
-		dbPath = "/var/run/TMSITable.db";
+		dbPath = OPENBTS_RUN_DIR "/TMSITable.db";
 	// TODO : should query OpenBTS directly because this table may dissappear
 	} else if (table.compare("transaction_table") == 0) {
-		dbPath = "/var/run/TransactionTable.db";
+		dbPath = OPENBTS_RUN_DIR "/TransactionTable.db";
 	} else if (table.compare("spectrum_map") == 0) {
-		dbPath = "/var/run/PowerScannerResults.db";
+		dbPath = OPENBTS_RUN_DIR "/PowerScannerResults.db";
 	} else {
 		response["code"] = JsonBox::Value(406);
 		response["data"] = JsonBox::Value("invalid table");
